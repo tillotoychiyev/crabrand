@@ -3,7 +3,7 @@
 {% block main %}
 <div class="row mt-5">
 
-    <!-- CATEGORY -->
+
     <div class="col-md-3">
         <div class="list-group">
             {% for category in categories %}
@@ -14,39 +14,64 @@
         </div>
     </div>
 
-    <!-- CARS -->
+
     <div class="col-md-9 ps-4">
         <div class="row row-cols-1 row-cols-md-3 g-4">
-
-            {% for car in cars %}
+            {% for car in page.object_list %}
             <div class="col">
-                <div class="card h-100">
+    <div class="card h-100">
+        <div style="position: relative;">
+            {% if car.image %}
+            <img src="{{ car.image.url }}" class="card-img-top" alt="...">
+            {% else %}
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSueLDTO5JKcsRGrSr0ELwN7d03DPqIkxoyvA&s" class="card-img-top" alt="...">
+            {% endif %}
 
-                    {% if car.image %}
-                    <img src="{{ car.image.url }}" class="card-img-top" style="height:200px; object-fit:cover;">
-                    {% else %}
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeDNFn5ROMMcTOcZNALEfzbycEKZeYjNI4_A&s" class="card-img-top">
-                    {% endif %}
+            <a href="{% url 'add_bookmark' car.pk %}"
+               style="
+                   position: absolute;
+                   top: 10px;
+                   left: 10px;
+                   width: 36px;
+                   height: 36px;
+                   background: rgba(255,255,255,0.85);
+                   border-radius: 50%;
+                   display: flex;
+                   align-items: center;
+                   justify-content: center;
+                   text-decoration: none;
+                   backdrop-filter: blur(4px);
+               ">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="{% if car.like %}#e53935{% else %}none{% endif %}"
+                     stroke="{% if car in wishlist %}#e53935{% else %}#555{% endif %}"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+            </a>
+        </div>
 
-                    <div class="card-body">
-                        <h5>{{ car.name }}</h5>
-                        <p>{{ car.text|truncatewords:10 }}</p>
-                    </div>
+        <div class="card-body">
+            <h5 class="card-title">{{ car.name }}</h5>
+            <p class="card-text">{{ car.text|truncatewords:10 }}</p>
+        </div>
+        <div class="card-body">
+            <a href="{% url 'detail' car.pk %}" class="btn btn-primary">Batafsil</a>
+        </div>
+        <div class="card-footer">
+            <small class="text-muted">{{ car.updated }}</small>
+        </div>
+    </div>
+</div>
 
-                    <div class="card-body">
-                        <a href="{% url 'detail' car.pk %}" class="btn btn-info">Batafsil</a>
-                    </div>
-
-                    <div class="card-footer">
-                        <small>{{ car.updated }}</small>
-                    </div>
-
-                </div>
-            </div>
             {% endfor %}
+            {% include 'main/components/_pagination.html'%}
 
         </div>
     </div>
-
 </div>
 {% endblock main %}

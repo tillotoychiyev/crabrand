@@ -38,6 +38,18 @@
                 </div>
 
             </div>
+            <div class="card-body">
+                <h3>Kompaniy nomi</h3>
+                <p><a href="https://chevrolet.uz/">{{ car.company.name }}</a></p>
+            </div>
+
+           <div class="card-body">
+                <h3>Pozitsiya</h3>
+
+                {% for feature in car.features.all %}
+                    <p>{{ feature.pozitiya }}</p>
+                {% endfor %}
+            </div>
             <div class="card-footer">
                 <small class="text-muted">{{ car.updated }}</small>
             </div>
@@ -58,14 +70,23 @@
             <div class="card-body d-flex justify-content-between">
                 <div>
                     <p>{{ comment.text}}</p>
+                    {% if comment.edited %}
+                    <p style="font-size :9pt;">( Tahrirlangan )</p>
+                    {% endif %}
                 </div>
                 <div>
                     <p><i>by</i>:
                         <a href="">{{ comment.user.username }}</a>&nbsp;&nbsp;
-                        <a href=""> 🖋️️</a>&nbsp;&nbsp;
-                        <a href=""> 🗑</a>&nbsp;&nbsp;
+                        {% if comment.user == request.user %}
+                        <a href="{% url 'updated_comment' comment.pk %}"> 🖋️️</a>&nbsp;&nbsp;
+                        {% endif %}
+
+                        {% if comment.user == request.user or request.user.is_superuser%}
+                        <a href="{% url 'deleted_comment' comment.pk car.pk %}"> 🗑</a>&nbsp;&nbsp;
+                        {% endif %}
                     </p>
-                    <p style="font-size: 9pt;">{{ comment.user.username }}</p>
+
+                    <p style="font-size: 9pt;">{{ comment.created }}</p>
                 </div>
             </div>
             {% endfor %}

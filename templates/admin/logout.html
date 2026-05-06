@@ -1,10 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#5b7cff,#8f44fd);
+            font-family:Arial,sans-serif;
+        }
+
+        .logout-wrapper{
+            text-align:center;
+            color:white;
+        }
+
+        .top-icon{
+            width:100px;
+            height:100px;
+            margin:auto;
+            margin-bottom:20px;
+            border-radius:25px;
+            background:rgba(255,255,255,0.15);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:45px;
+        }
+
+        h1{
+            font-size:55px;
+            font-weight:bold;
+        }
+
+        .subtitle{
+            margin-top:10px;
+            margin-bottom:30px;
+            font-size:20px;
+        }
+
+        .logout-box{
+            width:550px;
+            background:#f5f5f5;
+            border-radius:25px;
+            padding:40px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .success-alert{
+            background:#eafaf0;
+            border-left:5px solid #22c55e;
+            border-radius:15px;
+            padding:20px;
+            text-align:left;
+            color:#15803d;
+            margin-bottom:25px;
+        }
+
+        .success-alert i{
+            margin-right:10px;
+        }
+
+        .btn-login{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:15px;
+            background:linear-gradient(90deg,#a855f7,#4f46e5);
+            color:white;
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:20px;
+            transition:0.3s;
+            text-decoration:none;
+            display:block;
+        }
+
+        .btn-login:hover{
+            transform:scale(1.02);
+        }
+
+        .btn-home{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:15px;
+            background:#eeeeee;
+            color:#374151;
+            font-size:22px;
+            font-weight:bold;
+            text-decoration:none;
+            display:block;
+        }
+
+        .bottom-info{
+            margin-top:30px;
+            display:flex;
+            justify-content:space-between;
+            color:#6b7280;
+            font-size:15px;
+        }
+
+        .footer{
+            margin-top:30px;
+            color:white;
+            font-size:18px;
+        }
+
+    </style>
+
 </head>
 <body>
-$END$
+
+<div class="logout-wrapper">
+
+    <div class="top-icon">
+        <i class="fa-solid fa-right-from-bracket"></i>
+    </div>
+
+    <h1>Chiqish amalga oshirildi</h1>
+
+    <p class="subtitle">
+        Siz tizimdan muvaffaqiyatli chiqdingiz
+    </p>
+
+    <div class="logout-box">
+
+        <div class="success-alert">
+            <h4>
+                <i class="fa-solid fa-circle-check"></i>
+                Siz tizimdan xavfsiz tarzda chiqdingiz
+            </h4>
+
+            <p>
+                Qayta kirish uchun quyidagi tugmadan foydalaning
+            </p>
+        </div>
+
+        <a href="" class="btn-login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Qayta kirish
+        </a>
+
+        <a href="{% url 'home' %}" class="btn-home">
+            <i class="fa-solid fa-house"></i>
+            Asosiy sahifaga o'tish
+        </a>
+
+        <div class="bottom-info">
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Xavfsiz chiqish
+            </span>
+
+            <span>
+                <i class="fa-solid fa-clock"></i>
+                Sessiya tugatildi
+            </span>
+
+            <span>
+                <i class="fa-solid fa-lock"></i>
+                Ma'lumotlar himoyalangan
+            </span>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Django Admin Panel. Barcha huquqlar himoyalangan.
+    </div>
+
+</div>
+
 </body>
 </html>
