@@ -68,7 +68,7 @@ class Car(models.Model):
     features = models.ManyToManyField(Feature, related_name='cars', blank=True, verbose_name='pozitsiyasi')
     created = models.DateTimeField(auto_now_add=True, verbose_name='Qo\'shilgan vaqti')
     updated = models.DateTimeField(auto_now=True, verbose_name='Yangilangan vaqti ')
-    published = models.BooleanField(default=True, verbose_name='Saytga chiqarishga rozilik')
+    published = models.BooleanField(default=True, verbose_name='ha/yoq')
 
     def __str__(self):
         return f"{self.name}"
@@ -94,6 +94,14 @@ class Comment(models.Model):
 
     def __repr__(self):
         return f"PK: {self.pk}. {self.text}"
+
+    def save(self, *args, **kwargs):
+
+        if self.pk:
+            old = Comment.objects.get(pk=self.pk)
+            if old.text != self.text:
+                self.edited = True
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Izoh  '
